@@ -1,0 +1,56 @@
+---
+// One floor plan, drawn clean (design) or with red review marks (checking).
+interface Props { review?: boolean }
+const { review = false } = Astro.props;
+const label = review ? 'אותה תוכנית עם הערות בקרה באדום' : 'תוכנית קומה: גרעין, עמודים וממ״דים';
+---
+
+<svg viewBox="0 0 620 404" role="img" aria-label={label}>
+<path class="ps" d="M40 60 H250 V34 H370 V60 H580 V320 H400 V346 H220 V320 H40 Z" />
+<line class="ax" x1="70" y1="14" x2="70" y2="366" />
+<line class="ax" x1="190" y1="14" x2="190" y2="366" />
+<line class="ax" x1="310" y1="14" x2="310" y2="366" />
+<line class="ax" x1="430" y1="14" x2="430" y2="366" />
+<line class="ax" x1="550" y1="14" x2="550" y2="366" />
+<line class="ax" x1="14" y1="90" x2="606" y2="90" />
+<line class="ax" x1="14" y1="190" x2="606" y2="190" />
+<line class="ax" x1="14" y1="290" x2="606" y2="290" />
+<rect class="pc" x="61" y="81" width="18" height="18" />
+<rect class="pc" x="61" y="281" width="18" height="18" />
+<rect class="pc" x="181" y="81" width="18" height="18" />
+<rect class="pc" x="181" y="281" width="18" height="18" />
+<rect class="pc" x="421" y="81" width="18" height="18" />
+<rect class="pc" x="421" y="281" width="18" height="18" />
+<rect class="pc" x="541" y="81" width="18" height="18" />
+<rect class="pc" x="541" y="281" width="18" height="18" />
+<rect class="pc" x="61" y="181" width="18" height="18" />
+<rect class="pc" x="541" y="181" width="18" height="18" />
+<line class="be" x1="70" y1="90" x2="550" y2="90" />
+<line class="be" x1="70" y1="290" x2="550" y2="290" />
+<path class="pw" d="M240 140 H380 V240 H240 Z M252 152 V228 H306 V152 Z M318 152 V185 H368 V152 Z M318 195 V228 H368 V195 Z" fill-rule="evenodd" />
+<line class="th" x1="258" y1="158" x2="258" y2="222" />
+<line class="th" x1="266" y1="158" x2="266" y2="222" />
+<line class="th" x1="274" y1="158" x2="274" y2="222" />
+<line class="th" x1="282" y1="158" x2="282" y2="222" />
+<line class="th" x1="290" y1="158" x2="290" y2="222" />
+<line class="th" x1="298" y1="158" x2="298" y2="222" />
+<line class="th" x1="318" y1="152" x2="368" y2="185" />
+<line class="th" x1="368" y1="152" x2="318" y2="185" />
+<line class="th" x1="318" y1="195" x2="368" y2="228" />
+<line class="th" x1="368" y1="195" x2="318" y2="228" />
+<path class="pw" d="M92 108 h66 v58 h-66 Z M101 117 v40 h48 v-40 Z" fill-rule="evenodd" />
+<path class="pw" d="M462 108 h66 v58 h-66 Z M471 117 v40 h48 v-40 Z" fill-rule="evenodd" />
+<path class="pw" d="M92 214 h66 v58 h-66 Z M101 223 v40 h48 v-40 Z" fill-rule="evenodd" />
+<path class="pw" d="M462 214 h66 v58 h-66 Z M471 223 v40 h48 v-40 Z" fill-rule="evenodd" />
+{review && (
+<g>
+<path class="rd" d="M446.0 94.0 A15 15 0 0 1 470.5 94.0 A15 15 0 0 1 495.0 94.0 A15 15 0 0 1 519.5 94.0 A15 15 0 0 1 544.0 94.0 A15 15 0 0 1 544.0 122.7 A15 15 0 0 1 544.0 151.3 A15 15 0 0 1 544.0 180.0 A15 15 0 0 1 519.5 180.0 A15 15 0 0 1 495.0 180.0 A15 15 0 0 1 470.5 180.0 A15 15 0 0 1 446.0 180.0 A15 15 0 0 1 446.0 151.3 A15 15 0 0 1 446.0 122.7 A15 15 0 0 1 446.0 94.0 Z" />
+<path class="rd" d="M226.0 128.0 A15 15 0 0 1 250.0 128.0 A15 15 0 0 1 274.0 128.0 A15 15 0 0 1 298.0 128.0 A15 15 0 0 1 322.0 128.0 A15 15 0 0 1 346.0 128.0 A15 15 0 0 1 370.0 128.0 A15 15 0 0 1 394.0 128.0 A15 15 0 0 1 394.0 152.8 A15 15 0 0 1 394.0 177.6 A15 15 0 0 1 394.0 202.4 A15 15 0 0 1 394.0 227.2 A15 15 0 0 1 394.0 252.0 A15 15 0 0 1 370.0 252.0 A15 15 0 0 1 346.0 252.0 A15 15 0 0 1 322.0 252.0 A15 15 0 0 1 298.0 252.0 A15 15 0 0 1 274.0 252.0 A15 15 0 0 1 250.0 252.0 A15 15 0 0 1 226.0 252.0 A15 15 0 0 1 226.0 227.2 A15 15 0 0 1 226.0 202.4 A15 15 0 0 1 226.0 177.6 A15 15 0 0 1 226.0 152.8 A15 15 0 0 1 226.0 128.0 Z" />
+<path class="rd" d="M108 128 l12 14 l24 -30" />
+<path class="rd" d="M108 236 l12 14 l24 -30" />
+<path class="rd" d="M478 236 l12 14 l24 -30" />
+<path class="rd" d="M190 306 C220 330 280 334 310 312 M302 308 l10 3 l-3 10 M430 306 C400 330 340 334 316 316" />
+<text class="hw" x="566" y="48" text-anchor="start" direction="rtl">מיגון?</text><text class="hw" x="352" y="116" text-anchor="start" direction="rtl">יציבות</text><text class="hw" x="424" y="392" text-anchor="start" direction="rtl">יש חלופה יעילה יותר</text>
+</g>
+)}
+</svg>

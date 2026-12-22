@@ -1,75 +1,86 @@
-// Project photos from the client. Only the name and the place are shown,
-// on hover (desktop) or tap (phone). `focus` sets which part of the photo stays in view when cropped.
+// Every project photo from the client, in the order shown on the projects page.
+// tags: area (haifa, nahariya, north, center, south) and `site` for photos taken during construction.
 import type { ImageMetadata } from 'astro';
-
-import kiryatAta from '../assets/projects/kiryat-ata.jpg';
-import feichman from '../assets/projects/feichman-haifa.jpg';
-import medical from '../assets/projects/medical-beer-sheva.jpg';
-import orYam from '../assets/projects/or-yam.jpg';
-import haaliya from '../assets/projects/haaliya-nahariya.jpg';
-import mulArbel from '../assets/projects/mul-arbel.jpg';
-import alzheimer from '../assets/projects/alzheimer-beer-sheva.jpg';
-import shmaya from '../assets/projects/shmaya-herzliya.jpg';
-import ahadHaam from '../assets/projects/ahad-haam-nahariya.jpg';
-import szold from '../assets/projects/szold-nahariya.jpg';
-import vitkin from '../assets/projects/vitkin-haifa.jpg';
-import naomiShemer from '../assets/projects/naomi-shemer-haifa.jpg';
-import givatZemer from '../assets/projects/givat-zemer-haifa.jpg';
-import haganim from '../assets/projects/haganim-haifa.jpg';
-import beilis from '../assets/projects/beilis-haifa.jpg';
-import ehud from '../assets/projects/ehud-haifa.jpg';
-import moriya from '../assets/projects/moriya-haifa.jpg';
-import smolenskin from '../assets/projects/smolenskin-haifa.jpg';
-import pinsker from '../assets/projects/pinsker-haifa.jpg';
-import harofe from '../assets/projects/harofe-haifa.jpg';
-import remez from '../assets/projects/remez-nahariya.jpg';
-import yitzhakShamir from '../assets/projects/yitzhak-shamir-afula.jpg';
-import hodHasharon from '../assets/projects/hod-hasharon.jpg';
-import galeiYam from '../assets/projects/galei-yam.jpg';
-import greenPark from '../assets/projects/green-park-akko.jpg';
-import kiryatSefer from '../assets/projects/kiryat-sefer-haifa.jpg';
-import nofHagalil from '../assets/projects/nof-hagalil.jpg';
-import afula from '../assets/projects/afula.jpg';
-import nofeiMonfort from '../assets/projects/nofei-monfort.jpg';
+import pKiryatAta from '../assets/projects/kiryat-ata.jpg';
+import pHaaliyaNahariya from '../assets/projects/haaliya-nahariya.jpg';
+import pVitkinHaifa from '../assets/projects/vitkin-haifa.jpg';
+import pMedicalBeerSheva from '../assets/projects/medical-beer-sheva.jpg';
+import pMulArbel from '../assets/projects/mul-arbel.jpg';
+import pFeichmanHaifa from '../assets/projects/feichman-haifa.jpg';
+import pAhadHaamNahariya from '../assets/projects/ahad-haam-nahariya.jpg';
+import pNofHagalil from '../assets/projects/nof-hagalil.jpg';
+import pGaleiYam from '../assets/projects/galei-yam.jpg';
+import pShmayaHerzliya from '../assets/projects/shmaya-herzliya.jpg';
+import pNaomiShemerHaifa from '../assets/projects/naomi-shemer-haifa.jpg';
+import pAlzheimerBeerSheva from '../assets/projects/alzheimer-beer-sheva.jpg';
+import pOrYam from '../assets/projects/or-yam.jpg';
+import pKiryatSeferHaifa from '../assets/projects/kiryat-sefer-haifa.jpg';
+import pGreenParkAkko from '../assets/projects/green-park-akko.jpg';
+import pGivatZemerHaifa from '../assets/projects/givat-zemer-haifa.jpg';
+import pEhudHaifa from '../assets/projects/ehud-haifa.jpg';
+import pHarofeHaifa from '../assets/projects/harofe-haifa.jpg';
+import pSzoldNahariya from '../assets/projects/szold-nahariya.jpg';
+import pBeilisHaifa from '../assets/projects/beilis-haifa.jpg';
+import pHaganimHaifa from '../assets/projects/haganim-haifa.jpg';
+import pRemezNahariya from '../assets/projects/remez-nahariya.jpg';
+import pAfula from '../assets/projects/afula.jpg';
+import pSmolenskinHaifa from '../assets/projects/smolenskin-haifa.jpg';
+import pMoriyaHaifa from '../assets/projects/moriya-haifa.jpg';
+import pHodHasharon from '../assets/projects/hod-hasharon.jpg';
+import pPinskerHaifa from '../assets/projects/pinsker-haifa.jpg';
+import pYitzhakShamirAfula from '../assets/projects/yitzhak-shamir-afula.jpg';
+import pNofeiMonfort from '../assets/projects/nofei-monfort.jpg';
 
 export interface Project {
   img: ImageMetadata;
   name: string;
   place?: string;
-  focus?: string;
-  featured?: boolean;
+  tags: string;
 }
 
 export const projects: Project[] = [
-  { img: kiryatAta, name: 'שכונת מגורים', place: 'קרית אתא', featured: true },
-  { img: feichman, name: 'פייכמן', place: 'חיפה', featured: true },
-  { img: medical, name: 'מרכז רפואי', place: 'באר שבע', focus: '62% 50%', featured: true },
-  { img: orYam, name: 'אור ים', place: 'אור עקיבא', focus: '30% 50%', featured: true },
-  { img: haaliya, name: 'העליה', place: 'נהריה' },
-  { img: mulArbel, name: 'מול ארבל', place: 'נוף הגליל' },
-  { img: alzheimer, name: 'מרכז רפואי אלצהיימר', place: 'באר שבע' },
-  { img: shmaya, name: 'שמעיה', place: 'הרצליה' },
-  { img: ahadHaam, name: 'אחד העם', place: 'נהריה' },
-  { img: szold, name: 'סולד', place: 'נהריה' },
-  { img: vitkin, name: 'ויתקין', place: 'חיפה' },
-  { img: naomiShemer, name: 'נעמי שמר', place: 'חיפה' },
-  { img: givatZemer, name: 'גבעת זמר', place: 'חיפה' },
-  { img: haganim, name: 'הגנים', place: 'חיפה' },
-  { img: beilis, name: 'בייליס', place: 'חיפה' },
-  { img: ehud, name: 'אהוד', place: 'חיפה' },
-  { img: moriya, name: 'מוריה', place: 'חיפה' },
-  { img: smolenskin, name: 'סמולנסקין', place: 'חיפה' },
-  { img: pinsker, name: 'פינסקר', place: 'חיפה' },
-  { img: harofe, name: 'הרופא', place: 'חיפה' },
-  { img: remez, name: 'רמז', place: 'נהריה' },
-  { img: yitzhakShamir, name: 'יצחק שמיר', place: 'עפולה' },
-  { img: hodHasharon, name: 'הוד השרון' },
-  { img: galeiYam, name: 'גלי ים', place: 'קרית ים' },
-  { img: greenPark, name: 'גרין פארק', place: 'עכו' },
-  { img: kiryatSefer, name: 'קרית ספר', place: 'חיפה' },
-  { img: nofHagalil, name: 'נוף הגליל' },
-  { img: afula, name: 'עפולה' },
-  { img: nofeiMonfort, name: 'נופי מונפורט' },
+  { img: pKiryatAta, name: 'שכונת מגורים', place: 'קרית אתא', tags: 'north' },
+  { img: pHaaliyaNahariya, name: 'העליה', place: 'נהריה', tags: 'nahariya' },
+  { img: pVitkinHaifa, name: 'ויתקין', place: 'חיפה', tags: 'haifa' },
+  { img: pMedicalBeerSheva, name: 'מרכז רפואי', place: 'באר שבע', tags: 'south' },
+  { img: pMulArbel, name: 'מול ארבל', place: 'נוף הגליל', tags: 'north' },
+  { img: pFeichmanHaifa, name: 'פייכמן', place: 'חיפה', tags: 'haifa' },
+  { img: pAhadHaamNahariya, name: 'אחד העם', place: 'נהריה', tags: 'nahariya' },
+  { img: pNofHagalil, name: 'נוף הגליל', tags: 'north site' },
+  { img: pGaleiYam, name: 'גלי ים', place: 'קרית ים', tags: 'north site' },
+  { img: pShmayaHerzliya, name: 'שמעיה', place: 'הרצליה', tags: 'center' },
+  { img: pNaomiShemerHaifa, name: 'נעמי שמר', place: 'חיפה', tags: 'haifa' },
+  { img: pAlzheimerBeerSheva, name: 'מרכז רפואי אלצהיימר', place: 'באר שבע', tags: 'south' },
+  { img: pOrYam, name: 'אור ים', place: 'אור עקיבא', tags: 'center site' },
+  { img: pKiryatSeferHaifa, name: 'קרית ספר', place: 'חיפה', tags: 'haifa site' },
+  { img: pGreenParkAkko, name: 'גרין פארק', place: 'עכו', tags: 'north site' },
+  { img: pGivatZemerHaifa, name: 'גבעת זמר', place: 'חיפה', tags: 'haifa' },
+  { img: pEhudHaifa, name: 'אהוד', place: 'חיפה', tags: 'haifa' },
+  { img: pHarofeHaifa, name: 'הרופא', place: 'חיפה', tags: 'haifa' },
+  { img: pSzoldNahariya, name: 'סולד', place: 'נהריה', tags: 'nahariya' },
+  { img: pBeilisHaifa, name: 'בייליס', place: 'חיפה', tags: 'haifa' },
+  { img: pHaganimHaifa, name: 'הגנים', place: 'חיפה', tags: 'haifa' },
+  { img: pRemezNahariya, name: 'רמז', place: 'נהריה', tags: 'nahariya' },
+  { img: pAfula, name: 'עפולה', tags: 'north site' },
+  { img: pSmolenskinHaifa, name: 'סמולנסקין', place: 'חיפה', tags: 'haifa' },
+  { img: pMoriyaHaifa, name: 'מוריה', place: 'חיפה', tags: 'haifa' },
+  { img: pHodHasharon, name: 'הוד השרון', tags: 'center' },
+  { img: pPinskerHaifa, name: 'פינסקר', place: 'חיפה', tags: 'haifa' },
+  { img: pYitzhakShamirAfula, name: 'יצחק שמיר', place: 'עפולה', tags: 'north' },
+  { img: pNofeiMonfort, name: 'נופי מונפורט', tags: 'site' },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured);
+// The four on the homepage
+const home = [pKiryatAta, pOrYam, pVitkinHaifa, pMedicalBeerSheva];
+export const homeProjects = home.map((img) => projects.find((p) => p.img === img)!);
+
+export const areas = [
+  { key: 'all', label: 'הכול' },
+  { key: 'haifa', label: 'חיפה' },
+  { key: 'nahariya', label: 'נהריה' },
+  { key: 'north', label: 'עוד בצפון' },
+  { key: 'center', label: 'המרכז והשרון' },
+  { key: 'south', label: 'באר שבע' },
+  { key: 'site', label: 'מהשטח, בזמן הבנייה' },
+];
+export const countIn = (key: string) => (key === 'all' ? projects : projects.filter((p) => p.tags.split(' ').includes(key))).length;

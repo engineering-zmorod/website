@@ -1,0 +1,20 @@
+---
+// A project photo in its own proportions (never cropped), with only the name and the place.
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  /** Row height the photo starts from before it grows to fill the row */
+  base?: number;
+}
+const { project: p, base = 330 } = Astro.props;
+const ratio = Number((p.img.width / p.img.height).toFixed(4));
+---
+
+<figure class={p.tags} style={`flex: ${ratio} 1 calc(${ratio} * ${base}px)`}>
+  <div class="im">
+    <Image src={p.img} alt={p.place ? `${p.name}, ${p.place}` : p.name} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" style={`aspect-ratio: ${ratio}`} />
+  </div>
+  <figcaption><b>{p.name}</b>{p.place && <span>{p.place}</span>}</figcaption>
+</figure>

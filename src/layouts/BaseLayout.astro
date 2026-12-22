@@ -1,19 +1,16 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
+import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { url } from '../lib/url';
 
 interface Props {
   title: string;
   description?: string;
-  /** Header sits over the first section (homepage video) */
-  overlayHeader?: boolean;
 }
 
 const {
   title,
-  overlayHeader = false,
   description = 'זמורוד חסן הנדסת מבנים: תכנון קונסטרוקציה, בקרת תכן, בקרת יציבות ומיגון.',
 } = Astro.props;
 ---
@@ -30,16 +27,16 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Noto+Sans+Hebrew:wdth,wght@62.5..100,400..800&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
   </head>
   <body>
-    <Header overlay={overlayHeader} />
-    <main>
+    <div class="z">
       <slot />
-    </main>
-    <Footer />
+      <Contact />
+      <Footer />
+    </div>
   </body>
 </html>
